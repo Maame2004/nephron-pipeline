@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Nephron Pipeline | Renal Physiology &amp; Pharmacology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EFF4EF;
+    --bg-deep:#E2EAE3;
+    --bg-panel:#FFFFFF;
+    --bg-card:#F8FBF8;
+    --bg-card-hover:#EEF6EE;
+    --grid-line:rgba(15,67,58,0.06);
+    --line:#C7D6C9;
+    --line-soft:#DCE7DD;
+    --text:#152620;
+    --text-dim:#4D6357;
+    --text-faint:#85998C;
+    --cyan:#0F8479;
+    --teal:#1C9B7C;
+    --amber:#C2811A;
+    --amber-soft:rgba(194,129,26,0.12);
+    --red:#B14B34;
+    --green:#2E8B57;
+    --purple:#7456A0;
+    --radius:14px;
+    --display:'Fraunces', serif;
+    --mono:'JetBrains Mono', monospace;
+    --body:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 1100px 560px at 12% -8%, rgba(15,132,121,0.07), transparent 60%),
+      radial-gradient(ellipse 850px 650px at 108% 6%, rgba(194,129,26,0.07), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background-image:radial-gradient(var(--grid-line) 1.4px, transparent 1.4px);
+    background-size:24px 24px;
+    pointer-events:none;
+    z-index:0;
+  }
+  a{color:var(--cyan);}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+
+  /* ---------- header ---------- */
+  header.hero{
+    padding:54px 0 30px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--amber); box-shadow:0 0 0 4px rgba(194,129,26,0.18); animation:pulse 2.2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+  h1.title{
+    font-family:var(--display);
+    font-optical-sizing:auto;
+    font-size:clamp(34px, 5vw, 58px);
+    font-weight:600;
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+    line-height:1.05;
+  }
+  h1.title span{color:var(--cyan); font-style:italic;}
+  .subtitle{
+    font-size:17px;
+    color:var(--text-dim);
+    max-width:640px;
+    margin:0 0 24px;
+  }
+  .byline{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-faint);
+    display:flex; gap:18px; flex-wrap:wrap;
+  }
+  .byline b{color:var(--text-dim); font-weight:500;}
+
+  /* ---------- nav ---------- */
+  nav.tabs{
+    position:sticky; top:0; z-index:20;
+    display:flex; gap:4px; flex-wrap:wrap;
+    background:rgba(239,244,239,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:12px 0;
+  }
+  nav.tabs .wrap{display:flex; gap:6px; flex-wrap:wrap; padding:0 24px;}
+  .tab-btn{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.02em;
+    color:var(--text-dim);
+    background:transparent;
+    border:1px solid transparent;
+    padding:9px 16px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:all .15s ease;
+    display:flex; align-items:center; gap:8px;
+  }
+  .tab-btn .n{color:var(--text-faint); font-size:11px;}
+  .tab-btn:hover{color:var(--text); border-color:var(--line);}
+  .tab-btn.active{
+    color:#FFFFFF;
+    background:var(--cyan);
+    font-weight:600;
+  }
+  .tab-btn.active .n{color:rgba(255,255,255,0.7);}
+
+  main{padding:40px 0 90px;}
+  .tab-panel{display:none; animation:fade .35s ease;}
+  .tab-panel.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .section-head{margin-bottom:28px;}
+  .section-head h2{
+    font-family:var(--display);
+    font-size:27px;
+    margin:0 0 8px;
+    font-weight:600;
+  }
+  .section-head p{color:var(--text-dim); max-width:680px; margin:0; font-size:15px;}
+
+  /* ---------- case card ---------- */
+  .case-card{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:30px 32px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(21,38,32,0.04);
+  }
+  .case-card::before{
+    content:'';
+    position:absolute; left:0; top:0; bottom:0; width:4px;
+    background:linear-gradient(var(--cyan), var(--amber));
+  }
+  .case-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px 40px; margin:22px 0;}
+  .case-field{}
+  .case-field .k{font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--cyan); margin-bottom:6px;}
+  .case-field .v{font-size:15px; color:var(--text);}
+  .med-list{list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:6px;}
+  .med-list li{
+    font-family:var(--mono); font-size:13px;
+    background:var(--bg-card); border:1px solid var(--line-soft);
+    padding:8px 12px; border-radius:8px;
+    display:flex; justify-content:space-between; gap:10px;
+  }
+  .med-list li .tag{color:var(--amber); font-size:11px;}
+  .task-box{
+    margin-top:24px; padding:18px 20px;
+    background:var(--amber-soft); border:1px solid rgba(194,129,26,0.3);
+    border-radius:10px; font-size:14.5px;
+  }
+  .task-box b{color:var(--amber);}
+  .case-cta{margin-top:22px; display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; cursor:pointer;
+    border-radius:999px; padding:11px 20px; border:1px solid var(--line);
+    background:var(--bg-card); color:var(--text); transition:all .15s ease;
+  }
+  .btn:hover{border-color:var(--cyan); color:var(--cyan); background:var(--bg-card-hover);}
+  .btn.primary{background:var(--cyan); color:#fff; border-color:var(--cyan); font-weight:600;}
+  .btn.primary:hover{background:#0C6E64;}
+
+  /* ---------- pipeline ---------- */
+  .pipeline-shell{display:grid; grid-template-columns:230px 1fr; gap:36px;}
+  .pipeline-rail{position:relative;}
+  .rail-line{
+    position:absolute; left:19px; top:6px; bottom:6px; width:2px;
+    background:repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 11px);
+  }
+  .rail-flow{
+    position:absolute; left:16px; width:8px; height:8px; border-radius:50%;
+    background:var(--amber); box-shadow:0 0 10px 2px rgba(194,129,26,0.55);
+    animation:flow 4.5s linear infinite;
+  }
+  @keyframes flow{0%{top:0%;} 100%{top:96%;}}
+  .rail-stop{
+    display:flex; align-items:center; gap:14px;
+    padding:14px 0; cursor:pointer; position:relative;
+  }
+  .rail-node{
+    width:40px; height:40px; border-radius:50%;
+    background:var(--bg-card); border:2px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:13px; color:var(--text-dim);
+    flex-shrink:0; z-index:1; transition:all .2s ease;
+  }
+  .rail-label{font-size:13.5px; color:var(--text-dim); transition:color .2s ease;}
+  .rail-stop:hover .rail-label{color:var(--text);}
+  .rail-stop.active .rail-node{border-color:var(--cyan); background:var(--cyan); color:#fff; box-shadow:0 0 0 5px rgba(15,132,121,0.14);}
+  .rail-stop.active .rail-label{color:var(--cyan); font-weight:600;}
+
+  .pipeline-detail{min-height:420px;}
+  .seg-card{
+    background:var(--bg-panel); border:1px solid var(--line);
+    border-radius:var(--radius); padding:30px 32px;
+    box-shadow:0 1px 2px rgba(21,38,32,0.04);
+  }
+  .seg-top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:6px;}
+  .seg-tag{
+    font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--teal); background:rgba(28,155,124,0.1); border:1px solid rgba(28,155,124,0.28);
+    padding:4px 10px; border-radius:999px;
+  }
+  .seg-name{font-family:var(--display); font-size:25px; font-weight:600; margin:8px 0 4px;}
+  .seg-stat{font-family:var(--mono); font-size:13px; color:var(--amber);}
+  .seg-section{margin-top:22px;}
+  .seg-section h4{
+    font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--cyan); margin:0 0 10px;
+  }
+  .physio-list{margin:0; padding-left:18px; color:var(--text-dim); font-size:14.5px;}
+  .physio-list li{margin-bottom:7px;}
+  .transporter-box{
+    font-family:var(--mono); font-size:13.5px; color:var(--text);
+    background:var(--bg-card); border:1px solid var(--line-soft); border-radius:8px;
+    padding:12px 14px;
+  }
+  .drug-flags{display:flex; flex-direction:column; gap:10px;}
+  .drug-flag{
+    background:var(--bg-card); border:1px solid var(--line-soft); border-left:3px solid var(--amber);
+    border-radius:8px; padding:13px 16px;
+  }
+  .drug-flag .df-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap;}
+  .drug-flag .dfname{font-weight:600; color:var(--amber); font-size:14.5px;}
+  .drug-flag .dfex{font-family:var(--mono); font-size:12px; color:var(--text-faint);}
+  .drug-flag .dfrow{font-size:13.5px; color:var(--text-dim); margin-top:6px;}
+  .drug-flag .dfrow b{color:var(--text); font-weight:500;}
+  .no-drug-note{color:var(--text-faint); font-size:14px; font-style:italic;}
+
+  /* ---------- pharm atlas ---------- */
+  .pharm-table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--bg-panel);}
+  table.pharm{width:100%; border-collapse:collapse; font-size:13.5px; min-width:880px;}
+  table.pharm th{
+    font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--cyan); text-align:left; padding:14px 16px; background:var(--bg-card);
+    border-bottom:1px solid var(--line); position:sticky; top:0;
+  }
+  table.pharm td{padding:14px 16px; border-bottom:1px solid var(--line-soft); color:var(--text-dim); vertical-align:top;}
+  table.pharm tr:hover td{background:rgba(15,132,121,0.04); color:var(--text);}
+  table.pharm td.site{font-family:var(--mono); color:var(--teal); white-space:nowrap;}
+  table.pharm td.cls{color:var(--text); font-weight:600;}
+  table.pharm td.potency .bar{display:flex; gap:3px;}
+  table.pharm td.potency .seg{width:14px; height:8px; border-radius:2px; background:var(--line-soft);}
+  table.pharm td.potency .seg.on{background:var(--amber);}
+
+  .pearls-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:18px; margin-top:30px;}
+  .pearl{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:12px;
+    padding:20px 22px;
+    box-shadow:0 1px 2px rgba(21,38,32,0.04);
+  }
+  .pearl .pt{font-family:var(--mono); font-size:11px; color:var(--purple); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px;}
+  .pearl h5{margin:0 0 8px; font-size:15.5px; font-family:var(--display); font-weight:600;}
+  .pearl p{margin:0; font-size:13.5px; color:var(--text-dim);}
+
+  /* ---------- quiz ---------- */
+  .quiz-bar{
+    display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:12px;
+    padding:16px 22px; margin-bottom:30px; position:sticky; top:62px; z-index:5;
+    box-shadow:0 1px 2px rgba(21,38,32,0.04);
+  }
+  .score-text{font-family:var(--mono); font-size:14px;}
+  .score-text b{color:var(--cyan); font-size:18px;}
+  .progress-track{flex:1; min-width:140px; height:7px; background:var(--bg-card); border-radius:99px; overflow:hidden; border:1px solid var(--line-soft);}
+  .progress-fill{height:100%; width:0%; background:linear-gradient(90deg, var(--teal), var(--amber)); transition:width .3s ease;}
+  .reset-link{font-family:var(--mono); font-size:12.5px; color:var(--text-faint); cursor:pointer; background:none; border:none;}
+  .reset-link:hover{color:var(--amber);}
+
+  .q-card{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px 26px; margin-bottom:18px;
+    box-shadow:0 1px 2px rgba(21,38,32,0.04);
+  }
+  .q-head{display:flex; gap:12px; align-items:flex-start; margin-bottom:14px;}
+  .q-num{
+    font-family:var(--mono); font-size:12px; color:#fff; background:var(--text-faint);
+    width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; font-weight:600;
+  }
+  .q-type{
+    font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--purple); border:1px solid rgba(116,86,160,0.3); background:rgba(116,86,160,0.08);
+    padding:2px 9px; border-radius:999px; margin-left:auto; flex-shrink:0;
+  }
+  .q-case{
+    font-size:13.5px; color:var(--text-dim); background:var(--bg-card);
+    border-left:3px solid var(--purple); padding:10px 14px; border-radius:6px; margin-bottom:12px;
+  }
+  .q-stem{font-size:15.5px; color:var(--text); font-weight:500;}
+  .q-options{display:flex; flex-direction:column; gap:9px; margin-top:16px;}
+  .opt{
+    display:flex; gap:10px; align-items:flex-start;
+    border:1px solid var(--line-soft); background:var(--bg-card);
+    border-radius:9px; padding:11px 14px; cursor:pointer; font-size:14px; transition:all .15s ease;
+  }
+  .opt:hover{border-color:var(--cyan);}
+  .opt .lab{
+    font-family:var(--mono); font-size:12px; color:var(--text-faint);
+    width:18px; flex-shrink:0;
+  }
+  .opt.correct{border-color:var(--green); background:rgba(46,139,87,0.08);}
+  .opt.correct .lab{color:var(--green);}
+  .opt.wrong{border-color:var(--red); background:rgba(177,75,52,0.08);}
+  .opt.wrong .lab{color:var(--red);}
+  .opt.disabled{cursor:default; pointer-events:none;}
+  .opt.disabled:not(.correct):not(.wrong){opacity:.55;}
+  .q-explain{
+    display:none; margin-top:14px; padding:13px 16px; border-radius:8px;
+    background:rgba(15,132,121,0.06); border:1px solid rgba(15,132,121,0.22);
+    font-size:13.5px; color:var(--text-dim);
+  }
+  .q-explain.show{display:block;}
+  .q-explain b{color:var(--cyan);}
+
+  .sa-box{margin-top:14px;}
+  .sa-box textarea{
+    width:100%; min-height:80px; resize:vertical;
+    background:var(--bg-card); border:1px solid var(--line-soft); border-radius:8px;
+    color:var(--text); font-family:var(--body); font-size:14px; padding:12px 14px;
+  }
+  .sa-box textarea:focus{outline:none; border-color:var(--cyan);}
+  .reveal-btn{
+    margin-top:10px; font-family:var(--mono); font-size:12.5px; color:var(--teal);
+    background:transparent; border:1px solid rgba(28,155,124,0.4); border-radius:999px;
+    padding:8px 16px; cursor:pointer;
+  }
+  .reveal-btn:hover{background:rgba(28,155,124,0.08);}
+  .model-answer{
+    display:none; margin-top:12px; padding:13px 16px; border-radius:8px;
+    background:rgba(28,155,124,0.06); border:1px solid rgba(28,155,124,0.22);
+    font-size:13.5px; color:var(--text-dim);
+  }
+  .model-answer.show{display:block;}
+  .model-answer b{color:var(--teal);}
+
+  .quiz-done{
+    text-align:center; padding:40px 20px; background:var(--bg-panel);
+    border:1px solid var(--line); border-radius:var(--radius); display:none;
+  }
+  .quiz-done.show{display:block;}
+  .quiz-done h3{font-family:var(--display); font-size:24px; margin:0 0 8px;}
+
+  footer{
+    border-top:1px solid var(--line); padding:26px 0 50px;
+    color:var(--text-faint); font-size:12.5px; font-family:var(--mono);
+  }
+
+  *:focus-visible{outline:2px solid var(--cyan); outline-offset:2px;}
+
+  @media (max-width:820px){
+    .pipeline-shell{grid-template-columns:1fr;}
+    .pipeline-rail{display:flex; overflow-x:auto; gap:4px; padding-bottom:6px;}
+    .rail-line, .rail-flow{display:none;}
+    .rail-stop{flex-direction:column; gap:6px; padding:8px 14px; flex-shrink:0; text-align:center;}
+    .rail-label{font-size:11.5px; white-space:nowrap;}
+    .case-grid{grid-template-columns:1fr;}
+    .quiz-bar{position:static;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> RENAL PHYSIOLOGY · INTERACTIVE LEARNING TOOL</div>
+    <h1 class="title">The Nephron <span>Pipeline</span></h1>
+    <p class="subtitle">Trace one mL of filtrate from Bowman's capsule to the renal pelvis — and see exactly where each class of medication opens, closes, or redirects the valves along the way.</p>
+    <div class="byline">
+      <span><b>Format:</b> case · interactive pipeline · pharmacology atlas · knowledge check</span>
+      <span><b>Level:</b> pre-clinical / clinical pharmacology review</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap">
+    <button class="tab-btn active" data-tab="case"><span class="n">01</span> Clinical Case</button>
+    <button class="tab-btn" data-tab="pipeline"><span class="n">02</span> Nephron Pipeline</button>
+    <button class="tab-btn" data-tab="pharm"><span class="n">03</span> Pharmacology Atlas</button>
+    <button class="tab-btn" data-tab="quiz"><span class="n">04</span> Knowledge Check</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ TAB 1: CASE ============ -->
+  <section id="tab-case" class="tab-panel active">
+    <div class="section-head">
+      <h2>Clinical Scenario</h2>
+      <p>Use this patient as a thread through the rest of the tool — every segment and drug class below connects back to his regimen.</p>
+    </div>
+    <div class="case-card">
+      <div class="case-grid">
+        <div class="case-field"><div class="k">Patient</div><div class="v">Robert Hayes, 64-year-old male</div></div>
+        <div class="case-field"><div class="k">History</div><div class="v">HFrEF (EF 32%), Type 2 diabetes, hypertension, mild CKD (eGFR 52)</div></div>
+        <div class="case-field"><div class="k">Chief complaint</div><div class="v">Progressive bilateral leg swelling and 4 lb weight gain over one week</div></div>
+        <div class="case-field"><div class="k">Exam</div><div class="v">2+ pitting edema to the mid-shin, mild crackles at the lung bases, JVP elevated</div></div>
+      </div>
+      <div class="case-field">
+        <div class="k">Current medications</div>
+        <ul class="med-list">
+          <li>Lisinopril 20 mg daily <span class="tag">glomerulus → efferent arteriole</span></li>
+          <li>Empagliflozin 10 mg daily <span class="tag">proximal tubule</span></li>
+          <li>Ibuprofen 400 mg PRN (knee osteoarthritis) <span class="tag">glomerulus → afferent arteriole</span></li>
+        </ul>
+      </div>
+      <div class="task-box">
+        <b>Today's task:</b> his cardiologist wants to add furosemide for volume overload and is considering spironolactone for further mortality benefit in HFrEF. Before the orders go in — walk the nephron and figure out where each of his five drugs acts, why combining them changes the picture, and what you'd monitor.
+      </div>
+      <div class="case-cta">
+        <button class="btn primary" onclick="goTab('pipeline')">Walk the pipeline →</button>
+        <button class="btn" onclick="goTab('pharm')">Jump to pharmacology atlas</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2: PIPELINE ============ -->
+  <section id="tab-pipeline" class="tab-panel">
+    <div class="section-head">
+      <h2>The Filtrate's Journey</h2>
+      <p>Click a stop on the line. Each segment shows what it reabsorbs or secretes, the transporter responsible, and the drugs that act there — including which of Robert's medications show up.</p>
+    </div>
+    <div class="pipeline-shell">
+      <div class="pipeline-rail">
+        <div class="rail-line"></div>
+        <div class="rail-flow"></div>
+        <div id="rail-stops"></div>
+      </div>
+      <div class="pipeline-detail" id="pipeline-detail"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 3: PHARM ATLAS ============ -->
+  <section id="tab-pharm" class="tab-panel">
+    <div class="section-head">
+      <h2>Pharmacology Atlas</h2>
+      <p>A side-by-side comparison of every class above, ordered from the proximal tubule to the collecting duct, with relative natriuretic potency.</p>
+    </div>
+    <div class="pharm-table-wrap">
+      <table class="pharm" id="pharm-table"></table>
+    </div>
+
+    <div class="section-head" style="margin-top:42px;">
+      <h2>Clinical Pearls</h2>
+      <p>The interactions that show up most often on rounds and on exams.</p>
+    </div>
+    <div class="pearls-grid" id="pearls-grid"></div>
+  </section>
+
+  <!-- ============ TAB 4: QUIZ ============ -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="section-head">
+      <h2>Knowledge Check</h2>
+      <p>18 questions — multiple choice, case-based, and short answer. Your score only counts the scored items; short-answer questions are self-graded.</p>
+    </div>
+    <div class="quiz-bar">
+      <div class="score-text">Score: <b id="score-val">0</b> / <span id="score-max">0</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <button class="reset-link" onclick="resetQuiz()">↺ Reset quiz</button>
+    </div>
+    <div id="quiz-container"></div>
+    <div class="quiz-done" id="quiz-done">
+      <h3>Review complete</h3>
+      <p id="quiz-done-text"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    BUILT FOR SELF-DIRECTED REVIEW · CONTENT REFLECTS STANDARD RENAL PHYSIOLOGY / PHARMACOLOGY TEACHING (GUYTON &amp; HALL, KATZUNG) · NOT A SUBSTITUTE FOR YOUR COURSE MATERIALS OR CLINICAL JUDGMENT
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const segments = [
+  {
+    id:'glomerulus',
+    tag:'Filtration',
+    name:"Glomerulus &amp; Bowman's Capsule",
+    stat:'~125 mL/min filtered (normal GFR) · ~180 L/day',
+    physiology:[
+      'Blood enters via the afferent arteriole and is filtered across three layers: fenestrated endothelium, the glomerular basement membrane, and podocyte foot processes.',
+      'Filtration is passive and driven by Starling forces — glomerular capillary hydrostatic pressure vs. Bowman\'s space pressure and oncotic pressure.',
+      'GFR is tightly regulated by afferent and efferent arteriolar tone — this is the single biggest lever drugs pull at this stop.',
+      'The juxtaglomerular apparatus (macula densa + JG cells) sits here too, linking distal tubule flow to renin release and arteriolar tone (tubuloglomerular feedback).'
+    ],
+    transporter:'No transporters — passive ultrafiltration barrier. Regulation happens via arteriolar smooth muscle tone, not membrane transport.',
+    drugs:[
+      {name:'ACE inhibitors / ARBs', examples:'Lisinopril, Losartan', mech:'Block angiotensin II formation or its receptor, relaxing the efferent arteriole more than the afferent and lowering intraglomerular pressure.', use:'Hypertension, proteinuric CKD, HFrEF — first-line for diabetic nephropathy.', watch:'Hyperkalemia, an expected initial eGFR dip up to ~30%, contraindicated in bilateral renal artery stenosis and pregnancy.', patient:true},
+      {name:'NSAIDs', examples:'Ibuprofen, Naproxen, Diclofenac', mech:'Inhibit cyclooxygenase, removing the prostaglandin-mediated vasodilation that normally protects afferent arteriolar flow.', use:'Analgesia / anti-inflammatory — not used for renal indications.', watch:'Can precipitate acute kidney injury, especially with volume depletion or combined RAAS blockade ("triple whammy" with ACEi/ARB + diuretic).', patient:true},
+      {name:'Direct renin inhibitor', examples:'Aliskiren', mech:'Blocks renin from converting angiotensinogen to angiotensin I, upstream of ACE inhibitors.', use:'Hypertension (second-line, infrequently used).', watch:'Hyperkalemia; avoid combining with ACEi/ARB.', patient:false}
+    ]
+  },
+  {
+    id:'pct',
+    tag:'Bulk reabsorption',
+    name:'Proximal Convoluted Tubule (PCT)',
+    stat:'~65% of filtered Na⁺ and water · ~100% of filtered glucose &amp; amino acids',
+    physiology:[
+      'The workhorse segment — reabsorbs the majority of filtered sodium, water, glucose, amino acids, and bicarbonate, isosmotically.',
+      'Glucose reabsorption happens via SGLT2 (early PCT, high-capacity/low-affinity) and SGLT1 (late PCT, low-capacity/high-affinity).',
+      'Bicarbonate is reclaimed indirectly: carbonic anhydrase generates H⁺ for the NHE3 exchanger, and HCO₃⁻ is regenerated intracellularly and shuttled back to blood.',
+      'Because so much is reabsorbed here, downstream segments can usually compensate ("glomerulotubular balance") — which limits how diuretic this segment\'s drugs can be on their own.'
+    ],
+    transporter:'NHE3 (Na⁺/H⁺ exchanger), SGLT2 &amp; SGLT1 (Na⁺-glucose cotransport), carbonic anhydrase (apical and cytosolic)',
+    drugs:[
+      {name:'SGLT2 inhibitors', examples:'Empagliflozin, Dapagliflozin, Canagliflozin', mech:'Block SGLT2-mediated glucose/Na⁺ co-reabsorption, causing glucosuria and a mild natriuresis. Increased distal NaCl delivery to the macula densa restores tubuloglomerular feedback and lowers intraglomerular pressure — the basis of their renal protection.', use:'Type 2 diabetes, HFrEF and HFpEF, CKD with proteinuria (independent of diabetes status).', watch:'Genital mycotic infections, euglycemic DKA, an expected transient eGFR dip on initiation, volume depletion when combined with loop diuretics.', patient:true},
+      {name:'Carbonic anhydrase inhibitors', examples:'Acetazolamide', mech:'Inhibit carbonic anhydrase, reducing HCO₃⁻ and Na⁺ reabsorption in the PCT.', use:'Glaucoma, high-altitude sickness prophylaxis, mild metabolic alkalosis correction.', watch:'Self-limited / weak diuretic effect because downstream segments reabsorb the extra delivered Na⁺; causes a non-anion-gap metabolic acidosis.', patient:false}
+    ]
+  },
+  {
+    id:'loop-descend',
+    tag:'Concentration',
+    name:'Loop of Henle — Descending Limb',
+    stat:'Freely water-permeable · solute-impermeable',
+    physiology:[
+      'Thin segment that dips into the hyperosmotic medulla. Water leaves the lumen passively, concentrating the remaining filtrate.',
+      'Essentially no active solute transport here — its job is purely to let water exit down the osmotic gradient established by the countercurrent multiplier.',
+      'Together with the ascending limb, this creates the medullary concentration gradient that the collecting duct later exploits (with ADH) to concentrate urine.'
+    ],
+    transporter:'Aquaporin-1 (AQP1) — constitutive, not hormonally regulated',
+    drugs:[]
+  },
+  {
+    id:'loop-ascend',
+    tag:'Dilution &amp; gradient',
+    name:'Loop of Henle — Thick Ascending Limb (TAL)',
+    stat:'~25% of filtered Na⁺ reabsorbed · water-impermeable',
+    physiology:[
+      'The TAL actively pumps Na⁺, K⁺, and Cl⁻ out of the lumen but has no water channels — this is what dilutes the tubular fluid and builds the medullary gradient simultaneously.',
+      'K⁺ recycles back into the lumen through ROMK channels, generating a positive luminal charge that drives paracellular reabsorption of Ca²⁺ and Mg²⁺.',
+      'This is the single largest segment for diuretic leverage — blocking it produces more natriuresis than blocking any other transporter.'
+    ],
+    transporter:'NKCC2 (Na⁺/K⁺/2Cl⁻ cotransporter), ROMK (K⁺ recycling), paracellular Ca²⁺/Mg²⁺ reabsorption',
+    drugs:[
+      {name:'Loop diuretics', examples:'Furosemide, Bumetanide, Torsemide', mech:'Inhibit NKCC2 directly, abolishing both Na⁺/K⁺/Cl⁻ reabsorption and the lumen-positive voltage that drives Ca²⁺/Mg²⁺ reabsorption — the most potent diuretic class available.', use:'Decompensated heart failure, pulmonary edema, severe hypertension, hyperkalemia management, edema from cirrhosis/nephrotic syndrome.', watch:'Hypokalemia, hypomagnesemia, hypocalciuria reversal (increased urinary Ca²⁺ loss), ototoxicity at high IV doses or with concurrent aminoglycosides, volume depletion.', patient:true}
+    ]
+  },
+  {
+    id:'dct',
+    tag:'Fine-tuning',
+    name:'Distal Convoluted Tubule (DCT)',
+    stat:'~5% of filtered Na⁺ reabsorbed · water-impermeable',
+    physiology:[
+      'Reabsorbs a comparatively small fraction of filtered sodium, but it\'s where fine electrolyte tuning happens.',
+      'Calcium reabsorption here is actively regulated by parathyroid hormone (PTH) via TRPV5 channels, independent of sodium handling.',
+      'Blocking NCC indirectly increases Ca²⁺ reabsorption — the opposite effect of loop diuretics — because reduced intracellular Na⁺ favors basolateral Na⁺/Ca²⁺ exchange.'
+    ],
+    transporter:'NCC (Na⁺/Cl⁻ cotransporter); TRPV5 for PTH-regulated Ca²⁺ reabsorption',
+    drugs:[
+      {name:'Thiazide / thiazide-like diuretics', examples:'Hydrochlorothiazide, Chlorthalidone, Indapamide', mech:'Inhibit NCC, reducing Na⁺/Cl⁻ reabsorption; the resulting drop in intracellular Na⁺ enhances basolateral Na⁺/Ca²⁺ exchange and increases Ca²⁺ reabsorption.', use:'First-line for essential hypertension, mild edema, prevention of recurrent calcium-containing kidney stones (because they reduce urinary calcium).', watch:'Hypokalemia, hyponatremia (can be marked, especially in elderly women), hypercalcemia, hyperglycemia, hyperuricemia/gout flares.', patient:false}
+    ]
+  },
+  {
+    id:'cd',
+    tag:'Final regulation',
+    name:'Collecting Duct',
+    stat:'~1–3% of filtered Na⁺ · final, hormonally-tuned water reabsorption',
+    physiology:[
+      'Principal cells reabsorb Na⁺ through ENaC (driving K⁺ secretion in exchange) under aldosterone\'s control, and reabsorb water through AQP2 channels under ADH\'s control — two separate hormonal dials on the same segment.',
+      'Intercalated cells handle final acid-base tuning: type A secretes H⁺ and reclaims HCO₃⁻; type B does the reverse during alkalosis.',
+      'Because this is the last stop, drugs acting here have a smaller natriuretic ceiling than loop or thiazide diuretics — but they\'re where potassium balance is decided.'
+    ],
+    transporter:'ENaC + Na⁺/K⁺-ATPase (principal cells, aldosterone-regulated); AQP2 (principal cells, ADH/V2-regulated); H⁺-ATPase (intercalated cells)',
+    drugs:[
+      {name:'Aldosterone antagonists', examples:'Spironolactone, Eplerenone, Finerenone', mech:'Block the mineralocorticoid receptor, reducing ENaC expression and Na⁺/K⁺-ATPase activity — less Na⁺ reabsorbed, less K⁺ secreted.', use:'Resistant hypertension, HFrEF (mortality benefit), primary hyperaldosteronism; finerenone (nonsteroidal) for diabetic CKD.', watch:'Hyperkalemia (especially with ACEi/ARB — "triple whammy" risk with NSAIDs), gynecomastia and menstrual irregularities with spironolactone (less with eplerenone/finerenone).', patient:true},
+      {name:'ENaC blockers', examples:'Amiloride, Triamterene', mech:'Block the epithelial sodium channel directly, independent of aldosterone levels.', use:'Potassium-sparing adjunct to loop or thiazide diuretics; Liddle syndrome (constitutively active ENaC).', watch:'Hyperkalemia, especially in renal impairment.', patient:false},
+      {name:'Vasopressin (V2) agonist', examples:'Desmopressin (DDAVP)', mech:'Activates V2 receptors, triggering AQP2 insertion into the apical membrane and increasing water reabsorption.', use:'Central diabetes insipidus, nocturnal enuresis, mild hemophilia A / von Willebrand disease (releases stored vWF).', watch:'Hyponatremia / water intoxication if free water intake isn\'t restricted.', patient:false},
+      {name:'Vasopressin (V2) antagonist', examples:'Tolvaptan, Conivaptan', mech:'Block V2 receptors, preventing AQP2 insertion and causing "aquaresis" — free water excretion without proportional electrolyte loss.', use:'SIADH, hypervolemic or euvolemic hyponatremia, slowing cyst growth in ADPKD (tolvaptan).', watch:'Risk of overly rapid Na⁺ correction → osmotic demyelination syndrome; tolvaptan carries hepatotoxicity risk requiring monitoring.', patient:false}
+    ]
+  }
+];
+
+const pearls = [
+  {
+    tag:'Drug interaction',
+    title:'The "Triple Whammy"',
+    text:'ACE inhibitor/ARB + diuretic + NSAID together can precipitate acute kidney injury: the NSAID removes afferent vasodilation, the ACEi/ARB removes efferent vasoconstriction, and the diuretic drops volume — GFR loses its safety margin from three directions at once.'
+  },
+  {
+    tag:'Synergy',
+    title:'Loop + thiazide "sequential nephron blockade"',
+    text:'When a patient becomes resistant to loop diuretics alone, adding a thiazide blocks the DCT\'s compensatory Na⁺ reabsorption (which ramps up once the TAL is blocked), producing a much larger combined diuresis — and a much higher risk of profound hypokalemia.'
+  },
+  {
+    tag:'Potency ranking',
+    title:'Why loop &gt; thiazide &gt; K-sparing',
+    text:'Diuretic strength roughly tracks how much filtered Na⁺ the blocked segment normally reabsorbs: ~25% (loop/TAL) &gt; ~5% (thiazide/DCT) &gt; ~1–3% (K-sparing/collecting duct). Acetazolamide is weaker still because downstream segments compensate.'
+  },
+  {
+    tag:'Electrolytes',
+    title:'Loop &amp; thiazide both waste K⁺ — opposite effect on Ca²⁺',
+    text:'Both increase distal Na⁺ delivery, driving K⁺ secretion in the collecting duct. But loop diuretics increase urinary Ca²⁺ loss (useful in hypercalcemia), while thiazides decrease it (useful in calcium stone prevention or osteoporosis).'
+  },
+  {
+    tag:'Renoprotection',
+    title:'SGLT2i + ACEi/ARB are complementary, not redundant',
+    text:'ACEi/ARB lower intraglomerular pressure by dilating the efferent arteriole; SGLT2 inhibitors lower it by restoring tubuloglomerular feedback at the macula densa. Combined, they target the same outcome — reduced hyperfiltration — through two independent mechanisms.'
+  },
+  {
+    tag:'Safety',
+    title:'Hyperkalemia is the common thread to watch',
+    text:'ACEi/ARB, aldosterone antagonists, and ENaC blockers all reduce K⁺ excretion through different mechanisms. Stacking any two of them (a common real-world scenario in HFrEF) needs close potassium and renal function monitoring.'
+  }
+];
+
+/* ============================================================
+   QUIZ DATA — 18 items: 10 MCQ, 4 case-based, 4 short answer
+   ============================================================ */
+const quiz = [
+  {type:'mcq', stem:'Which nephron segment reabsorbs approximately 65% of filtered sodium and water under normal conditions?',
+   options:['Loop of Henle','Proximal convoluted tubule','Distal convoluted tubule','Collecting duct'], correct:1,
+   explain:'The PCT reabsorbs the bulk of filtered Na⁺, water, glucose, and amino acids isosmotically — by far the largest single contribution of any segment.'},
+  {type:'mcq', stem:'The thick ascending limb of the Loop of Henle is impermeable to water primarily because it lacks:',
+   options:['NKCC2 transporters','Aquaporin water channels','Na⁺/K⁺-ATPase','Carbonic anhydrase'], correct:1,
+   explain:'The TAL actively transports solute but has no apical aquaporins, so it dilutes the tubular fluid while building the medullary concentration gradient.'},
+  {type:'mcq', stem:'Loop diuretics such as furosemide act by inhibiting which transporter?',
+   options:['NCC','NKCC2','ENaC','SGLT2'], correct:1,
+   explain:'Furosemide and other loop diuretics block NKCC2 in the thick ascending limb, the segment responsible for the largest share of active Na⁺ reabsorption.'},
+  {type:'mcq', stem:'A patient on chronic hydrochlorothiazide develops mild hypercalcemia. This occurs because thiazides:',
+   options:['Increase calcium reabsorption in the DCT','Block calcium channels in the PCT','Inhibit PTH release from the parathyroid gland','Increase calcium excretion in the urine'], correct:0,
+   explain:'By blocking NCC, thiazides lower intracellular Na⁺, which enhances basolateral Na⁺/Ca²⁺ exchange — more calcium moves out of the cell into blood, so urinary calcium falls and serum calcium can rise slightly.'},
+  {type:'mcq', stem:'Which drug class blocks the epithelial sodium channel (ENaC) directly, rather than acting through the mineralocorticoid receptor?',
+   options:['Spironolactone / eplerenone','Amiloride / triamterene','Furosemide / bumetanide','Acetazolamide'], correct:1,
+   explain:'Amiloride and triamterene plug ENaC directly and work even if aldosterone signaling is intact, unlike spironolactone/eplerenone which block the upstream receptor.'},
+  {type:'mcq', stem:'SGLT2 inhibitors primarily exert their glucose- and sodium-lowering effects at which nephron segment?',
+   options:['Glomerulus','Proximal convoluted tubule','Loop of Henle','Collecting duct'], correct:1,
+   explain:'SGLT2 channels sit in the early proximal tubule brush border; blocking them causes glucosuria and a mild natriuresis right at the start of the nephron.'},
+  {type:'mcq', stem:'NSAIDs can precipitate acute kidney injury in volume-depleted patients primarily by:',
+   options:['Directly damaging tubular epithelial cells','Inhibiting prostaglandin-mediated afferent arteriolar vasodilation','Blocking aldosterone receptors in the collecting duct','Causing an osmotic diuresis'], correct:1,
+   explain:'Prostaglandins normally keep the afferent arteriole dilated when renal perfusion is threatened. NSAIDs remove that compensatory vasodilation, dropping GFR.'},
+  {type:'mcq', stem:'ACE inhibitors and ARBs reduce intraglomerular pressure mainly by:',
+   options:['Constricting the afferent arteriole','Dilating the efferent arteriole','Blocking NKCC2 in the loop of Henle','Increasing aldosterone secretion'], correct:1,
+   explain:'Angiotensin II normally constricts the efferent arteriole more than the afferent. Removing that effect dilates the efferent arteriole preferentially, lowering glomerular capillary pressure.'},
+  {type:'mcq', stem:'Which diuretic class carries the highest risk of clinically significant hyperkalemia?',
+   options:['Loop diuretics','Thiazide diuretics','Potassium-sparing diuretics / aldosterone antagonists','Carbonic anhydrase inhibitors'], correct:2,
+   explain:'Both aldosterone antagonists and ENaC blockers reduce potassium secretion in the collecting duct, the opposite of loop and thiazide diuretics, which waste potassium.'},
+  {type:'mcq', stem:'Vasopressin (ADH) increases water reabsorption in the collecting duct mainly by promoting the insertion of:',
+   options:['NKCC2 transporters','Aquaporin-2 channels','ENaC channels exclusively','SGLT2 transporters'], correct:1,
+   explain:'ADH binds V2 receptors on principal cells, triggering a cAMP cascade that inserts AQP2 channels into the apical membrane, allowing water to follow the medullary osmotic gradient.'},
+
+  {type:'case', case:'A 70-year-old man with HFrEF and worsening lower-extremity edema is started on furosemide 40 mg PO daily. Two weeks later, his repeat labs show potassium of 3.1 mEq/L.',
+   stem:'Which mechanism best explains the hypokalemia?',
+   options:['Direct toxicity of furosemide to renal tubular cells','Increased distal sodium delivery enhancing potassium secretion via ENaC in the collecting duct','Furosemide blocking the mineralocorticoid receptor','Decreased GFR from the diuretic'], correct:1,
+   explain:'By blocking NKCC2, furosemide leaves more Na⁺ in the tubular fluid heading into the collecting duct. That extra Na⁺ reabsorption through ENaC drives more K⁺ secretion — the shared mechanism behind both loop and thiazide hypokalemia.'},
+  {type:'case', case:'A patient with type 2 diabetes and CKD stage 3 (eGFR 45) is started on empagliflozin. A follow-up basic metabolic panel two weeks later shows eGFR has dropped from 45 to 39.',
+   stem:'What is the most appropriate next step?',
+   options:['Discontinue empagliflozin immediately as a sign of drug-induced kidney injury','Recognize this as an expected, usually reversible hemodynamic dip from restored tubuloglomerular feedback, and continue the drug with monitoring','Order an emergent renal ultrasound for obstruction','Switch to a higher dose of empagliflozin to compensate'], correct:1,
+   explain:'SGLT2 inhibitors typically cause a small, early, reversible eGFR dip as intraglomerular pressure normalizes — this is mechanistically expected and is not a reason to stop the drug, which is followed by long-term renal protection.'},
+  {type:'case', case:'A patient with SIADH and severe hyponatremia is being considered for tolvaptan.',
+   stem:'What is the expected mechanism of benefit?',
+   options:['Activates V2 receptors to increase water reabsorption further','Antagonizes V2 receptors in the collecting duct, producing aquaresis — free water excretion without proportional electrolyte loss','Blocks ENaC to reduce sodium reabsorption','Inhibits carbonic anhydrase to promote bicarbonate diuresis'], correct:1,
+   explain:'Tolvaptan blocks V2 receptors, preventing AQP2 insertion. The kidney excretes dilute (electrolyte-poor) urine, which corrects the relative water excess of SIADH — but correction must be monitored closely to avoid overshooting.'},
+  {type:'case', case:'A patient taking spironolactone for resistant hypertension starts an ACE inhibitor for proteinuria and begins taking ibuprofen regularly for knee pain.',
+   stem:'What is the primary safety concern with this three-drug combination?',
+   options:['Hypernatremia from excess aldosterone blockade','Severe hyperkalemia and acute kidney injury from combined effects on the RAAS, potassium excretion, and renal perfusion','Hypocalcemia from impaired vitamin D activation','Metabolic alkalosis from volume contraction'], correct:1,
+   explain:'This is the "triple whammy": the NSAID impairs afferent vasodilation, the ACE inhibitor removes efferent vasoconstriction, and spironolactone blunts potassium excretion — together raising the risk of both AKI and dangerous hyperkalemia.'},
+
+  {type:'short', stem:'Explain why loop diuretics produce a much greater diuresis than thiazide diuretics, even though both act on the distal nephron.',
+   model:'Loop diuretics block NKCC2 in the thick ascending limb, a segment that normally reabsorbs roughly 25% of filtered sodium. Thiazides block NCC in the distal convoluted tubule, which reabsorbs only about 5%. Because the loop diuretic\'s target segment handles a much larger fraction of filtered sodium, blocking it unmasks far more sodium (and water) for excretion.'},
+  {type:'short', stem:'Acetazolamide acts on the proximal convoluted tubule, the segment responsible for the largest share of sodium reabsorption — yet it is only a weak diuretic. Why?',
+   model:'Most proximal sodium reabsorption occurs through pathways other than carbonic-anhydrase-dependent bicarbonate handling (e.g., NHE3, SGLT). More importantly, downstream segments — the loop, distal tubule, and collecting duct — have spare reabsorptive capacity and compensate for the extra sodium delivered out of the PCT, blunting the net diuretic effect ("glomerulotubular balance").'},
+  {type:'short', stem:'A patient receiving high-dose IV furosemide together with an aminoglycoside antibiotic develops new hearing loss. Explain the physiological basis for furosemide-associated ototoxicity.',
+   model:'NKCC-type cotransporters analogous to renal NKCC2 are present in the stria vascularis of the inner ear, where they help maintain the ionic composition of endolymph. High-dose or rapid IV loop diuretic administration — especially alongside another ototoxic drug like an aminoglycoside — disrupts this ionic gradient and can cause transient or, less commonly, permanent sensorineural hearing loss.'},
+  {type:'short', stem:'Why is desmopressin an effective treatment for central diabetes insipidus but ineffective for nephrogenic diabetes insipidus?',
+   model:'Central DI results from inadequate endogenous ADH secretion, so giving desmopressin — a synthetic V2 receptor agonist — restores the signal that drives AQP2 insertion and water reabsorption. Nephrogenic DI, by contrast, results from the collecting duct being unresponsive to ADH (e.g., a defective V2 receptor or AQP2 trafficking), so supplying more hormone or its analog has little to no effect because the downstream machinery itself is broken.'}
+];
+
+/* ============================================================
+   RENDER: TABS
+   ============================================================ */
+const tabBtns = document.querySelectorAll('.tab-btn');
+function goTab(name){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  tabBtns.forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+  window.scrollTo({top: document.querySelector('nav.tabs').offsetTop - 1, behavior:'smooth'});
+}
+tabBtns.forEach(b=> b.addEventListener('click', ()=> goTab(b.dataset.tab)) );
+
+/* ============================================================
+   RENDER: PIPELINE
+   ============================================================ */
+const railStops = document.getElementById('rail-stops');
+const detailHost = document.getElementById('pipeline-detail');
+
+segments.forEach((seg, i)=>{
+  const stop = document.createElement('div');
+  stop.className = 'rail-stop';
+  stop.dataset.id = seg.id;
+  stop.innerHTML = `<div class="rail-node">${i+1}</div><div class="rail-label">${seg.name.replace(/&apos;/g,"'").replace('&amp;','&')}</div>`;
+  stop.addEventListener('click', ()=> selectSegment(seg.id));
+  railStops.appendChild(stop);
+});
+
+function selectSegment(id){
+  const seg = segments.find(s=>s.id===id);
+  document.querySelectorAll('.rail-stop').forEach(s=> s.classList.toggle('active', s.dataset.id===id));
+
+  let drugsHtml = '';
+  if(seg.drugs.length===0){
+    drugsHtml = `<p class="no-drug-note">No medications act directly on this segment — it's a passive water-permeable conduit shaped entirely by the osmotic gradient built around it.</p>`;
+  } else {
+    drugsHtml = `<div class="drug-flags">` + seg.drugs.map(d=>`
+      <div class="drug-flag">
+        <div class="df-top">
+          <span class="dfname">${d.name}${d.patient ? ' <span style="color:var(--cyan); font-family:var(--mono); font-size:11px;">· on Robert\'s chart</span>' : ''}</span>
+          <span class="dfex">${d.examples}</span>
+        </div>
+        <div class="dfrow"><b>Mechanism —</b> ${d.mech}</div>
+        <div class="dfrow"><b>Used for —</b> ${d.use}</div>
+        <div class="dfrow"><b>Watch for —</b> ${d.watch}</div>
+      </div>
+    `).join('') + `</div>`;
+  }
+
+  detailHost.innerHTML = `
+    <div class="seg-card">
+      <div class="seg-top">
+        <div>
+          <span class="seg-tag">${seg.tag}</span>
+          <div class="seg-name">${seg.name}</div>
+          <div class="seg-stat">${seg.stat}</div>
+        </div>
+      </div>
+      <div class="seg-section">
+        <h4>Physiology</h4>
+        <ul class="physio-list">${seg.physiology.map(p=>`<li>${p}</li>`).join('')}</ul>
+      </div>
+      <div class="seg-section">
+        <h4>Key transporter(s)</h4>
+        <div class="transporter-box">${seg.transporter}</div>
+      </div>
+      <div class="seg-section">
+        <h4>Drugs that act here</h4>
+        ${drugsHtml}
+      </div>
+    </div>
+  `;
+}
+selectSegment('glomerulus');
+
+/* ============================================================
+   RENDER: PHARM TABLE + PEARLS
+   ============================================================ */
+const potencyMap = {
+  'ACE inhibitors / ARBs': 2, 'NSAIDs': 1, 'Direct renin inhibitor': 1,
+  'SGLT2 inhibitors': 2, 'Carbonic anhydrase inhibitors': 1,
+  'Loop diuretics': 5,
+  'Thiazide / thiazide-like diuretics': 3,
+  'Aldosterone antagonists': 2, 'ENaC blockers': 2,
+  'Vasopressin (V2) agonist': 1, 'Vasopressin (V2) antagonist': 3
+};
+
+function buildPharmTable(){
+  const table = document.getElementById('pharm-table');
+  let rows = `<thead><tr><th>Nephron site</th><th>Drug class</th><th>Examples</th><th>Primary clinical use</th><th>Key adverse effect</th><th>Relative potency</th></tr></thead><tbody>`;
+  segments.forEach(seg=>{
+    seg.drugs.forEach(d=>{
+      const pot = potencyMap[d.name] || 1;
+      let bar = '<div class="bar">';
+      for(let i=1;i<=5;i++){ bar += `<div class="seg ${i<=pot?'on':''}"></div>`; }
+      bar += '</div>';
+      rows += `<tr>
+        <td class="site">${seg.name.replace('&amp;','&')}</td>
+        <td class="cls">${d.name}</td>
+        <td>${d.examples}</td>
+        <td>${d.use}</td>
+        <td>${d.watch.split('.')[0]}.</td>
+        <td class="potency">${bar}</td>
+      </tr>`;
+    });
+  });
+  rows += '</tbody>';
+  table.innerHTML = rows;
+}
+buildPharmTable();
+
+function buildPearls(){
+  const grid = document.getElementById('pearls-grid');
+  grid.innerHTML = pearls.map(p=>`
+    <div class="pearl">
+      <div class="pt">${p.tag}</div>
+      <h5>${p.title}</h5>
+      <p>${p.text}</p>
+    </div>
+  `).join('');
+}
+buildPearls();
+
+/* ============================================================
+   RENDER + LOGIC: QUIZ
+   ============================================================ */
+const scoredCount = quiz.filter(q=>q.type!=='short').length;
+let score = 0;
+let answeredScored = 0;
+document.getElementById('score-max').textContent = scoredCount;
+
+function letters(i){ return String.fromCharCode(65+i); }
+
+function buildQuiz(){
+  const host = document.getElementById('quiz-container');
+  host.innerHTML = quiz.map((q,i)=>{
+    const typeLabel = q.type==='mcq' ? 'Multiple choice' : q.type==='case' ? 'Case-based' : 'Short answer';
+    let body = '';
+    if(q.type==='mcq' || q.type==='case'){
+      body = `
+        ${q.case ? `<div class="q-case">${q.case}</div>` : ''}
+        <div class="q-stem">${q.stem}</div>
+        <div class="q-options" id="opts-${i}">
+          ${q.options.map((opt,oi)=>`<div class="opt" data-i="${oi}" onclick="answerQuestion(${i},${oi})"><span class="lab">${letters(oi)}</span><span>${opt}</span></div>`).join('')}
+        </div>
+        <div class="q-explain" id="explain-${i}"><b>Why:</b> ${q.explain}</div>
+      `;
+    } else {
+      body = `
+        <div class="q-stem">${q.stem}</div>
+        <div class="sa-box">
+          <textarea placeholder="Jot your own answer here, then reveal the model answer to compare..." id="sa-${i}"></textarea>
+          <br>
+          <button class="reveal-btn" onclick="revealModel(${i})">Reveal model answer</button>
+          <div class="model-answer" id="model-${i}"><b>Model answer:</b> ${q.model}</div>
+        </div>
+      `;
+    }
+    return `
+      <div class="q-card">
+        <div class="q-head">
+          <div class="q-num">${i+1}</div>
+          <div class="q-type">${typeLabel}</div>
+        </div>
+        ${body}
+      </div>
+    `;
+  }).join('');
+}
+buildQuiz();
+
+function answerQuestion(qi, oi){
+  const q = quiz[qi];
+  const optsHost = document.getElementById('opts-'+qi);
+  if(optsHost.dataset.answered) return;
+  optsHost.dataset.answered = '1';
+  const optEls = optsHost.querySelectorAll('.opt');
+  optEls.forEach((el, i)=>{
+    el.classList.add('disabled');
+    if(i===q.correct) el.classList.add('correct');
+    else if(i===oi) el.classList.add('wrong');
+  });
+  document.getElementById('explain-'+qi).classList.add('show');
+  if(oi===q.correct) score++;
+  answeredScored++;
+  updateScore();
+}
+
+function revealModel(i){
+  document.getElementById('model-'+i).classList.add('show');
+}
+
+function updateScore(){
+  document.getElementById('score-val').textContent = score;
+  const pct = scoredCount ? (answeredScored/scoredCount)*100 : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  const doneBox = document.getElementById('quiz-done');
+  if(answeredScored>=scoredCount){
+    doneBox.classList.add('show');
+    document.getElementById('quiz-done-text').textContent =
+      `You scored ${score} out of ${scoredCount} on the scored questions. Revisit the Nephron Pipeline tab for any segment tied to a question you missed.`;
+  }
+}
+
+function resetQuiz(){
+  score = 0; answeredScored = 0;
+  document.getElementById('quiz-done').classList.remove('show');
+  updateScore();
+  buildQuiz();
+}
+</script>
+</body>
+</html>
